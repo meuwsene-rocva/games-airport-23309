@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Oefening 3 · Ploeg verdelen & bijsturen — MBO College Airport · KD 23309 Logistiek</title>
+  
+  
+  
+  <style>
+:root {
+  --roc-text: #36404D;
+  --roc-muted: #5A6676;
+  --roc-bg: #F4F5F7;
+  --roc-surface: #FFFFFF;
+  --roc-border: #D8DFE7;
+  --roc-primary: #E4002B;
+  --roc-primary-hover: #C10D1A;
+  --roc-logo-red: #ED1A3B;
+
+  /* Vaktechnische & veiligheidskleuren (strikt gescheiden van merkkleuren) */
+  --tech-ok-bg: #ECFDF3;
+  --tech-ok-bd: #15803D;
+  --tech-ok-tx: #14532D;
+  --tech-warn-bg: #FFFBEB;
+  --tech-warn-bd: #D97706;
+  --tech-warn-tx: #78350F;
+  --tech-danger-bg: #FEF2F2;
+  --tech-danger-bd: #B91C1C;
+  --tech-danger-tx: #7F1D1D;
+  --tech-cold-bg: #F0F9FF;
+  --tech-cold-bd: #0284C7;
+  --tech-cold-tx: #0C4A6E;
+  --tech-info-bg: #F1F5F9;
+  --tech-info-bd: #475569;
+  --tech-info-tx: #1E293B;
+  --tech-active-bd: #EA580C;
+
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(30, 41, 59, 0.07);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--roc-bg);
+  color: var(--roc-text);
+  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--roc-text);
+}
+
+:focus-visible {
+  outline: 3px solid #1D4ED8;
+  outline-offset: 2px;
+}
+
+[hidden] { display: none !important; }
+
+/* Compacte 1-rij kopbalk met officieel logo op wit */
+.app-header {
+  background: var(--roc-surface);
+  border-bottom: 1.5px solid var(--roc-border);
+  padding: 8px 18px;
+}
+
+.header-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.logo-box {
+  background: #FFFFFF;
+  padding: 3px 5px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.college-logo {
+  display: block;
+  height: 40px;
+  width: auto;
+  aspect-ratio: 176 / 79;
+}
+
+.header-titles { min-width: 0; }
+
+.header-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--roc-muted);
+  line-height: 1.2;
+}
+
+.header-titles h1 {
+  margin: 1px 0 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--roc-text);
+  line-height: 1.2;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+/* Knoppen (>= 42px touch target, strak en rustig) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--roc-border);
+  background: var(--roc-surface);
+  color: var(--roc-text);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s, transform 0.08s;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.btn:hover:not(:disabled) {
+  background: #EDF1F6;
+  border-color: #94A3B8;
+}
+
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--roc-primary);
+  border-color: var(--roc-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--roc-primary-hover);
+  border-color: var(--roc-primary-hover);
+  color: #FFFFFF;
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  border-color: #94A3B8;
+}
+
+.btn-small {
+  min-height: 36px;
+  padding: 6px 11px;
+  font-size: 0.84rem;
+}
+
+.btn-tool {
+  min-height: 44px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.btn-tool.active-tool {
+  background: #EFF6FF;
+  border-color: #1D4ED8;
+  color: #1E3A8A;
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.18);
+}
+
+.btn-tool.done-tool {
+  background: var(--tech-ok-bg);
+  border-color: var(--tech-ok-bd);
+  color: var(--tech-ok-tx);
+}
+
+/* Hoofdcontainer */
+.app-main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 12px 18px 26px;
+}
+
+/* 70/30 Oefenwerkplaats-indeling */
+.wb-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 14px;
+  align-items: start;
+}
+
+.wb-layout.expanded {
+  grid-template-columns: 1fr;
+}
+
+.wb-layout.expanded .wb-sidebar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 980px) {
+  .wb-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Enkele rustige status-/actiebalk boven de werkplek */
+.action-bar {
+  background: #FFFFFF;
+  border: 1.5px solid var(--roc-border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.action-bar.ok {
+  background: var(--tech-ok-bg);
+  border-color: var(--tech-ok-bd);
+  color: var(--tech-ok-tx);
+}
+
+.action-bar.warn {
+  background: var(--tech-warn-bg);
+  border-color: var(--tech-warn-bd);
+  color: var(--tech-warn-tx);
+}
+
+.action-bar.danger {
+  background: var(--tech-danger-bg);
+  border-color: var(--tech-danger-bd);
+  color: var(--tech-danger-tx);
+  border-width: 2px;
+}
+
+.action-bar-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1 1 320px;
+}
+
+.action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: rgba(54, 64, 77, 0.08);
+  font-size: 1rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.action-bar.ok .action-icon { background: rgba(21, 128, 61, 0.14); }
+.action-bar.warn .action-icon { background: rgba(217, 119, 6, 0.16); }
+.action-bar.danger .action-icon { background: rgba(185, 28, 28, 0.16); }
+
+.action-copy strong {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+.action-copy span {
+  display: block;
+  font-size: 0.88rem;
+  margin-top: 2px;
+}
+
+.hint-inline {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px dashed currentColor;
+  font-size: 0.84rem;
+}
+
+/* Werkplekkaart (links 70%) */
+.wb-stage-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--roc-border);
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+.stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.stage-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--roc-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.stage-dot {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--roc-primary);
+  display: inline-block;
+}
+
+.svg-stage {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #CBD5E1;
+  background: #EEF2F6;
+}
+
+.svg-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Gereedschapsbalk direct onder de SVG */
+.tool-tray {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #F8FAFC;
+  border: 1px solid var(--roc-border);
+  border-radius: 9px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool-tray-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--roc-muted);
+  margin-right: 4px;
+}
+
+/* Interactief bedieningspaneel onder de werkplek (alleen actieve taak/formulier) */
+.sub-panel {
+  margin-top: 10px;
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--roc-border);
+  border-radius: 10px;
+}
+
+.sub-panel h3 {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Rechter zijbalk (30%): Opdracht + Voortgang + Keten + Veiligheid */
+.wb-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.side-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--roc-border);
+  border-radius: var(--radius);
+  padding: 13px 14px;
+  box-shadow: var(--shadow);
+}
+
+.side-kicker {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--roc-muted);
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.side-card p {
+  margin: 0 0 8px;
+  font-size: 0.89rem;
+}
+
+.side-card p:last-child { margin-bottom: 0; }
+
+/* Voortgangsbalk + genummerde stappenlijst (zoals referentie) */
+.prog-bar {
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.prog-fill {
+  height: 100%;
+  background: #EA580C;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.prog-fill.complete { background: var(--tech-ok-bd); }
+
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 0.86rem;
+}
+
+.checklist-item.is-active {
+  background: #FFF7ED;
+  border-color: #FDBA74;
+  font-weight: 700;
+}
+
+.checklist-item.is-done {
+  color: var(--tech-ok-tx);
+}
+
+.chk-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.chk-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1.8px solid #94A3B8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  background: #FFFFFF;
+}
+
+.checklist-item.is-active .chk-box {
+  border-color: #EA580C;
+}
+
+.checklist-item.is-done .chk-box {
+  background: var(--tech-ok-bd);
+  border-color: var(--tech-ok-bd);
+  color: #FFFFFF;
+}
+
+.err-pill {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #F59E0B;
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Aanklikbare vaktaalterm (stippellijn, werkt zonder hover!) */
+.term-btn {
+  background: none;
+  border: none;
+  border-bottom: 1.8px dotted #36404D;
+  padding: 0 1px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--roc-text);
+  cursor: pointer;
+}
+
+.term-btn:hover { background: #FEF3C7; }
+
+.term-pop {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #F8FAFC;
+  border: 1px solid #94A3B8;
+  font-size: 0.84rem;
+}
+
+/* Compacte veiligheid- en ketenblokken in zijbalk */
+.safety-note {
+  background: var(--tech-warn-bg);
+  border: 1px solid var(--tech-warn-bd);
+  border-left: 4px solid var(--tech-warn-bd);
+  color: var(--tech-warn-tx);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.83rem;
+}
+
+.chain-note {
+  background: var(--tech-cold-bg);
+  border: 1px solid var(--tech-cold-bd);
+  border-left: 4px solid var(--tech-cold-bd);
+  color: var(--tech-cold-tx);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.83rem;
+}
+
+/* Hulp- & vaktaallade */
+.help-drawer {
+  background: #FFFFFF;
+  border: 1.5px solid var(--tech-info-bd);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+.help-drawer.hidden { display: none; }
+
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.help-drawer h4 { margin: 0 0 5px; font-size: 0.9rem; }
+.help-drawer ul, .help-drawer ol { margin: 0; padding-left: 18px; font-size: 0.85rem; }
+.help-drawer li { margin-bottom: 3px; }
+
+/* Interactieve keuzes, tabellen & formulieren */
+.option-list { display: flex; flex-direction: column; gap: 7px; }
+
+.option-btn {
+  text-align: left;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 13px;
+  border-radius: 8px;
+  border: 1.5px solid var(--roc-border);
+  background: #FFFFFF;
+  color: var(--roc-text);
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  touch-action: manipulation;
+}
+
+.option-btn:hover:not(:disabled) { background: #F1F5F9; border-color: #64748B; }
+.option-btn.correct { background: var(--tech-ok-bg); border-color: var(--tech-ok-bd); color: var(--tech-ok-tx); }
+.option-btn.wrong { background: var(--tech-danger-bg); border-color: var(--tech-danger-bd); color: var(--tech-danger-tx); }
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  margin-bottom: 10px;
+}
+
+.data-table th, .data-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--roc-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  background: #F8FAFC;
+  font-size: 0.8rem;
+  color: var(--roc-muted);
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 135px;
+}
+
+.field-group label { font-size: 0.82rem; font-weight: 700; }
+
+.input-control {
+  min-height: 42px;
+  padding: 7px 10px;
+  border: 1.5px solid #94A3B8;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: var(--roc-text);
+  width: 100%;
+}
+
+/* Drag & Click chips/slots */
+.drag-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1.5px solid #94A3B8;
+  background: #FFFFFF;
+  cursor: grab;
+  font-weight: 700;
+  font-size: 0.86rem;
+  min-height: 42px;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.drag-chip.picked {
+  border-color: #1D4ED8;
+  background: #EFF6FF;
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.2);
+}
+
+.drop-slot {
+  border: 2px dashed #94A3B8;
+  border-radius: 8px;
+  padding: 8px 11px;
+  min-height: 48px;
+  background: #F8FAFC;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  cursor: pointer;
+}
+
+.drop-slot:hover, .drop-slot.drag-over {
+  background: #EFF6FF;
+  border-color: #1D4ED8;
+}
+
+.drop-slot.filled {
+  border-style: solid;
+  background: #FFFFFF;
+  border-color: #64748B;
+}
+
+/* Badges & tags */
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--roc-bg);
+  border: 1px solid var(--roc-border);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-weight: 700;
+  font-size: 0.76rem;
+  color: var(--roc-text);
+}
+
+.meta-pill.role-25774 { background: #EEF2FF; border-color: #6366F1; color: #312E81; }
+.meta-pill.role-25775 { background: #ECFDF5; border-color: #059669; color: #065F46; }
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.tag-cold { background: var(--tech-cold-bg); color: var(--tech-cold-tx); border-color: var(--tech-cold-bd); }
+.tag-warn { background: var(--tech-warn-bg); color: var(--tech-warn-tx); border-color: var(--tech-warn-bd); }
+.tag-danger { background: var(--tech-danger-bg); color: var(--tech-danger-tx); border-color: var(--tech-danger-bd); }
+.tag-ok { background: var(--tech-ok-bg); color: var(--tech-ok-tx); border-color: var(--tech-ok-bd); }
+.tag-neutral { background: #F1F5F9; color: #334155; border-color: #CBD5E1; }
+
+/* Keuzemenu Hero (lichtgewicht inline SVG) & kaarten */
+.hero-banner {
+  background: linear-gradient(135deg, #162436 0%, #243952 60%, #1B2C40 100%);
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 860px) {
+  .hero-banner { grid-template-columns: 1fr; }
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #CBD5E1;
+  margin-bottom: 6px;
+}
+
+.hero-banner h2 {
+  margin: 0 0 6px;
+  font-size: 1.55rem;
+  line-height: 1.18;
+  color: #FFFFFF;
+}
+
+.hero-banner p {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  color: #E2E8F0;
+}
+
+.hero-chain {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #F8FAFC;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 14px;
+}
+
+.game-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--roc-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-thumb {
+  background: #EEF2F6;
+  border-bottom: 1px solid var(--roc-border);
+  padding: 6px 10px 0;
+}
+
+.card-thumb svg { display: block; width: 100%; height: auto; }
+
+.card-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 1;
+}
+
+.card-body h3 { margin: 0 0 4px; font-size: 1.03rem; }
+.card-body p { margin: 0; font-size: 0.88rem; color: var(--roc-muted); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+
+/* Resultaat & Oefencertificaat */
+.result-card {
+  background: #FFFFFF;
+  border: 2px solid var(--tech-ok-bd);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-top: 12px;
+}
+
+.result-card.failed { border-color: var(--tech-danger-bd); }
+
+.cert-sheet {
+  background: #FFFFFF;
+  border: 3px solid var(--roc-text);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-top: 14px;
+  max-width: 780px;
+}
+
+.cert-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 2px solid var(--roc-primary);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.cert-title { font-size: 1.45rem; font-weight: 800; color: var(--roc-text); margin: 0 0 4px; }
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.cert-field {
+  background: #F8FAFC;
+  border: 1px solid var(--roc-border);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+
+.cert-field-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--roc-muted);
+}
+
+.cert-field-value { font-size: 0.96rem; font-weight: 700; margin-top: 2px; }
+
+.print-name-display {
+  display: none;
+  font-size: 1.2rem;
+  font-weight: 800;
+  padding: 5px 0;
+  border-bottom: 1.5px solid var(--roc-text);
+}
+
+/* Voettekst */
+.app-footer {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 12px 18px 22px;
+  font-size: 0.82rem;
+  color: var(--roc-muted);
+  border-top: 1px solid var(--roc-border);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Embed-modus (?embed=true of in iframe) */
+body.is-embed .app-footer,
+body.is-embed .hide-in-embed {
+  display: none !important;
+}
+
+body.is-embed .app-header { padding: 6px 12px; }
+body.is-embed .college-logo { height: 34px; }
+body.is-embed .app-main { padding: 10px 12px 16px; }
+
+/* Functionele animaties */
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.62; }
+}
+@keyframes laserFlash {
+  0% { opacity: 0.95; }
+  100% { opacity: 0.2; }
+}
+.anim-pulse { animation: pulseSoft 1.7s ease-in-out infinite; }
+.anim-laser { animation: laserFlash 0.55s ease-out infinite alternate; }
+.svg-hit { cursor: pointer; transition: filter 0.12s ease; }
+.svg-hit:hover { filter: brightness(0.96); }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-pulse, .anim-laser { animation: none; }
+}
+
+/* Afdruk / Opslaan als PDF (Canvas-inlevering oefencertificaat) */
+@media print {
+  body { background: #FFFFFF !important; color: #000000 !important; }
+  .app-header, .app-footer, .action-bar, .help-drawer, .no-print, .wb-sidebar { display: none !important; }
+  .app-main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  .result-card { border: none !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
+  .cert-sheet {
+    border: 2px solid #36404D !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 20px 24px !important;
+    break-inside: avoid;
+  }
+  .cert-name-input { display: none !important; }
+  .print-name-display { display: block !important; }
+  .college-logo {
+    height: 48px !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+</style>
+<style>:focus-visible{outline:3px solid #005297;outline-offset:3px;box-shadow:0 0 0 3px #fff} #sl-docent[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}</style></head>
+<body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="logo-box">
+          <img class="college-logo" src="data:image/png;base64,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" alt="MBO College Airport" width="176" height="79">
+        </div>
+        <div class="header-titles">
+          <div class="header-kicker">KD 23309 LOGISTIEK · 25775 · Teamleider (niv. 3) · P2-K1-W2 (p. 18–19)</div>
+          <h1>Oefening 3 · Ploeg verdelen & bijsturen</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-small" id="btn-help" aria-expanded="false" aria-controls="help-drawer">? Hulp & vaktaal</button>
+        <button type="button" class="btn btn-small" id="btn-sound" aria-pressed="true">🔊 Geluid aan</button>
+        <button type="button" class="btn btn-small btn-secondary" id="btn-restart">↻ Opnieuw (variant)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="game-root" aria-live="polite"></main>
+
+  <footer class="app-footer">
+    <span>MBO College Airport · ROC van Amsterdam · KD 23309 Logistiek (Gewijzigd 2022)</span>
+    <span>Opleidingen 25774 (niv. 2) & 25775 (niv. 3) · Alleen fictieve gegevens · Geen beveiligingsprocedures</span>
+  </footer>
+
+  <script>window.AEROHUB_LOGO_SRC = "data:image/png;base64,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";</script>
+  <script>
+(function() {
+  'use strict';
+
+  const MANCO_KEY = 'aerohub_kd23309_manco_v1';
+  const PROGRESS_KEY = 'aerohub_kd23309_progress_v1';
+
+  const DEFAULT_MANCO = {
+    source: 'standaard',
+    awb: 'AHC-8842',
+    artikelCode: 'MED-410',
+    artikelNaam: 'Koelpacks Pharma (2–8 °C)',
+    locatie: 'K-02-B',
+    besteld: 12,
+    ontvangen: 10,
+    manco: 2,
+    beschadigd: 1,
+    vlucht: 'AH-407',
+    tijdslot: '14:30',
+    pickGemeld: false
+  };
+
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function playTone(type) {
+    if (!soundEnabled) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      if (type === 'ok' || type === 'scan') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(type === 'scan' ? 1120 : 540, now);
+        if (type === 'ok') osc.frequency.setValueAtTime(720, now + 0.08);
+        gain.gain.setValueAtTime(0.055, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + (type === 'scan' ? 0.11 : 0.22));
+        osc.start(now);
+        osc.stop(now + (type === 'scan' ? 0.11 : 0.22));
+      } else if (type === 'danger') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.setValueAtTime(180, now + 0.12);
+        gain.gain.setValueAtTime(0.065, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      } else {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(320, now);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      }
+    } catch (_) {}
+  }
+
+  function isEmbedMode() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('embed') === 'true') return true;
+    try { return window.self !== window.top; } catch (_) { return true; }
+  }
+
+  function applyEmbedMode() {
+    if (isEmbedMode()) document.body.classList.add('is-embed');
+  }
+
+  function getMancoState() {
+    try {
+      const raw = localStorage.getItem(MANCO_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.manco === 'number' && parsed.manco > 0) {
+          return Object.assign({}, DEFAULT_MANCO, parsed);
+        }
+      }
+    } catch (_) {}
+    return Object.assign({}, DEFAULT_MANCO);
+  }
+
+  function saveMancoState(patch) {
+    const next = Object.assign(getMancoState(), patch);
+    try { localStorage.setItem(MANCO_KEY, JSON.stringify(next)); } catch (_) {}
+    return next;
+  }
+
+  function getProgress() {
+    try {
+      const raw = localStorage.getItem(PROGRESS_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) { return {}; }
+  }
+
+  function saveProgress(gameId, data) {
+    const all = getProgress();
+    all[gameId] = Object.assign({}, all[gameId], data, { updatedAt: new Date().toISOString() });
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(all)); } catch (_) {}
+    return all;
+  }
+
+  function shuffle(arr, seed) {
+    const copy = arr.slice();
+    let s = (typeof seed === 'number' ? seed : Date.now()) % 2147483647;
+    if (s <= 0) s += 2147483646;
+    for (let i = copy.length - 1; i > 0; i--) {
+      s = (s * 16807) % 2147483647;
+      const j = s % (i + 1);
+      const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  /* Gedeelde lichte SVG-materiaaldefinities (beton, staal, hout, karton, koelblauw, geel-zwart, LCD, schaduw) */
+  function svgDefs(prefix) {
+    const p = prefix || 'ah';
+    return (
+      '<defs>' +
+        '<pattern id="' + p + '-grid" width="24" height="24" patternUnits="userSpaceOnUse">' +
+          '<path d="M24 0H0v24" fill="none" stroke="#CBD5E1" stroke-width="0.6" opacity="0.55"/>' +
+        '</pattern>' +
+        '<pattern id="' + p + '-hazard" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+          '<rect width="7" height="14" fill="#FACC15"/><rect x="7" width="7" height="14" fill="#1E293B"/>' +
+        '</pattern>' +
+        '<linearGradient id="' + p + '-floor" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#E2E8F0"/><stop offset="100%" stop-color="#CBD5E1"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="' + p + '-steel" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#94A3B8"/><stop offset="50%" stop-color="#64748B"/><stop offset="100%" stop-color="#475569"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="' + p + '-box" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#DFAF7E"/><stop offset="100%" stop-color="#B9834F"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="' + p + '-cold" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#7DD3FC"/><stop offset="100%" stop-color="#0284C7"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="' + p + '-wood" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0%" stop-color="#B58352"/><stop offset="50%" stop-color="#C89664"/><stop offset="100%" stop-color="#9C6B3E"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="' + p + '-night" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#1E293B"/><stop offset="100%" stop-color="#0F172A"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="' + p + '-ept" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#FBBF24"/><stop offset="100%" stop-color="#D97706"/>' +
+        '</linearGradient>' +
+        '<filter id="' + p + '-sh" x="-8%" y="-8%" width="118%" height="122%">' +
+          '<feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.16"/>' +
+        '</filter>' +
+      '</defs>'
+    );
+  }
+
+  /* 3D-kartonnen doos of koelbox helper */
+  function svgBox3D(x, y, w, h, opts) {
+    const o = opts || {};
+    const p = o.p || 'ah';
+    const topFill = o.cold ? '#BAE6FD' : (o.heavy ? '#CBD5E1' : '#EED0AE');
+    const sideFill = o.cold ? '#0369A1' : (o.heavy ? '#475569' : '#9A6738');
+    const frontFill = o.cold ? 'url(#' + p + '-cold)' : (o.heavy ? 'url(#' + p + '-steel)' : 'url(#' + p + '-box)');
+    const stroke = o.damaged ? '#B91C1C' : (o.cold ? '#075985' : (o.heavy ? '#334155' : '#7C4F26'));
+    const d = o.depth || 6;
+    return (
+      '<g>' +
+        '<path d="M' + x + ' ' + y + ' l' + d + ' -' + d + ' h' + w + ' l-' + d + ' ' + d + ' Z" fill="' + topFill + '" stroke="' + stroke + '" stroke-width="1"/>' +
+        '<path d="M' + (x + w) + ' ' + y + ' l' + d + ' -' + d + ' v' + h + ' l-' + d + ' ' + d + ' Z" fill="' + sideFill + '" stroke="' + stroke + '" stroke-width="1"/>' +
+        '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="1.5" fill="' + frontFill + '" stroke="' + stroke + '" stroke-width="' + (o.damaged ? '2' : '1.2') + '"/>' +
+        '<rect x="' + (x + w * 0.16) + '" y="' + (y + 3) + '" width="' + (w * 0.68) + '" height="4" rx="1" fill="#FFFFFF" opacity="0.72"/>' +
+        (o.label ? '<text x="' + (x + w / 2) + '" y="' + (y + h * 0.72) + '" text-anchor="middle" font-size="8" font-weight="800" fill="' + (o.cold || o.heavy ? '#FFFFFF' : '#432812') + '">' + esc(o.label) + '</text>' : '') +
+        (o.damaged ? '<path d="M' + (x + w - 9) + ' ' + y + ' L' + (x + w) + ' ' + (y + 8) + ' L' + (x + w - 6) + ' ' + (y + 11) + ' L' + (x + w) + ' ' + (y + 16) + '" fill="none" stroke="#7F1D1D" stroke-width="2"/>' : '') +
+      '</g>'
+    );
+  }
+
+  /* Dynamische status-/actiebalk renderen (1 vaste plek boven werkplek) */
+  function renderActionBar(barEl, type, title, message, hint) {
+    if (!barEl) return;
+    const icons = { neutral: '▶', ok: '✓', warn: '!', danger: '⚠' };
+    barEl.className = 'action-bar' + (type && type !== 'neutral' ? ' ' + type : '');
+    barEl.setAttribute('role', type === 'danger' ? 'alert' : 'status');
+    const hintId = 'hint-' + Math.random().toString(36).slice(2, 8);
+    barEl.innerHTML =
+      '<div class="action-bar-main">' +
+        '<span class="action-icon" aria-hidden="true">' + (icons[type] || '▶') + '</span>' +
+        '<div class="action-copy">' +
+          '<strong>' + esc(title) + '</strong>' +
+          '<span>' + esc(message) + '</span>' +
+          (hint ? '<div class="hint-inline" id="' + hintId + '" hidden><strong>Hint:</strong> ' + esc(hint) + '</div>' : '') +
+        '</div>' +
+      '</div>' +
+      (hint ? '<button type="button" class="btn btn-small btn-secondary" data-toggle-hint="' + hintId + '">Toon hint</button>' : '');
+    const btn = barEl.querySelector('[data-toggle-hint]');
+    if (btn) {
+      btn.addEventListener('click', function() {
+        const box = barEl.querySelector('#' + hintId);
+        if (!box) return;
+        const wasOpen = !box.hidden;
+        box.hidden = wasOpen;
+        btn.textContent = wasOpen ? 'Toon hint' : 'Verberg hint';
+      });
+    }
+    if (type && type !== 'neutral') playTone(type);
+  }
+
+  /* Compacte voortgangslijst voor rechter zijbalk */
+  function renderChecklistHtml(steps, stepErrors) {
+    const doneCount = steps.filter(function(s) { return s.done; }).length;
+    const pct = Math.round((doneCount / Math.max(1, steps.length)) * 100);
+    let activeAssigned = false;
+    const items = steps.map(function(s) {
+      let cls = '';
+      if (s.done) cls = 'is-done';
+      else if (!activeAssigned) { cls = 'is-active'; activeAssigned = true; }
+      const errs = (stepErrors && stepErrors[s.key]) ? stepErrors[s.key] : 0;
+      return (
+        '<li class="checklist-item ' + cls + '">' +
+          '<span class="chk-left">' +
+            '<span class="chk-box" aria-hidden="true">' + (s.done ? '✓' : '') + '</span>' +
+            '<span>' + esc(s.label) + '</span>' +
+          '</span>' +
+          (errs > 0 ? '<span class="err-pill">' + errs + (errs === 1 ? ' fout' : ' fouten') + '</span>' : '') +
+        '</li>'
+      );
+    }).join('');
+    return (
+      '<div class="side-kicker"><span>Voortgang</span><span>' + doneCount + ' / ' + steps.length + '</span></div>' +
+      '<div class="prog-bar" aria-hidden="true"><div class="prog-fill' + (doneCount === steps.length ? ' complete' : '') + '" style="width:' + pct + '%"></div></div>' +
+      '<ol class="checklist">' + items + '</ol>'
+    );
+  }
+
+  /* Bind vaktaal-klikchips in zijbalk (werkt zonder hover!) */
+  function bindGlossaryTerms(container, glossary) {
+    if (!container) return;
+    const pop = container.querySelector('.term-pop');
+    container.querySelectorAll('[data-term]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const key = btn.dataset.term;
+        if (!pop || !glossary[key]) return;
+        const already = pop.dataset.active === key && !pop.hidden;
+        if (already) {
+          pop.hidden = true;
+          pop.dataset.active = '';
+        } else {
+          pop.hidden = false;
+          pop.dataset.active = key;
+          pop.innerHTML = '<strong>' + esc(btn.textContent) + ':</strong> ' + esc(glossary[key]);
+        }
+      });
+    });
+  }
+
+  function bindExpandButton(root) {
+    const btn = root.querySelector('[data-expand-wb]');
+    const layout = root.querySelector('.wb-layout');
+    if (!btn || !layout) return;
+    btn.addEventListener('click', function() {
+      const exp = layout.classList.toggle('expanded');
+      btn.setAttribute('aria-pressed', String(exp));
+      btn.textContent = exp ? '⤡ Normaal' : '⤢ Vergroten';
+    });
+  }
+
+  function formatDateNL() {
+    try {
+      return new Intl.DateTimeFormat('nl-NL', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date());
+    } catch (_) {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  function bindGlobalHeaderControls(opts) {
+    const soundBtn = document.getElementById('btn-sound');
+    if (soundBtn) {
+      const updateSoundLabel = function() {
+        soundBtn.setAttribute('aria-pressed', String(soundEnabled));
+        soundBtn.textContent = soundEnabled ? '🔊 Geluid aan' : '🔇 Geluid uit';
+      };
+      updateSoundLabel();
+      soundBtn.addEventListener('click', function() {
+        soundEnabled = !soundEnabled;
+        updateSoundLabel();
+        if (soundEnabled) playTone('ok');
+      });
+    }
+    const helpBtn = document.getElementById('btn-help');
+    if (helpBtn) {
+      helpBtn.addEventListener('click', function() {
+        const helpDrawer = document.getElementById('help-drawer');
+        if (!helpDrawer) return;
+        const nowHidden = helpDrawer.classList.toggle('hidden');
+        helpBtn.setAttribute('aria-expanded', String(!nowHidden));
+      });
+    }
+    const restartBtn = document.getElementById('btn-restart');
+    if (restartBtn && opts && typeof opts.onRestart === 'function') {
+      restartBtn.addEventListener('click', opts.onRestart);
+    }
+  }
+
+  window.AeroHub = {
+    DEFAULT_MANCO,
+    getMancoState,
+    saveMancoState,
+    getProgress,
+    saveProgress,
+    shuffle,
+    esc,
+    svgDefs,
+    svgBox3D,
+    renderActionBar,
+    renderChecklistHtml,
+    bindGlossaryTerms,
+    bindExpandButton,
+    playTone,
+    isEmbedMode,
+    applyEmbedMode,
+    formatDateNL,
+    bindGlobalHeaderControls
+  };
+})();
+</script>
+  <script>
+(function() {
+  'use strict';
+  const AH = window.AeroHub;
+
+  const GLOSSARY = {
+    ept: 'Elektrische Pallettruck voor intern transport; alleen te bedienen met geldig certificaat.',
+    lockout: 'Defect materieel fysiek buiten gebruik stellen met rood label en storingsmelding.',
+    eindcontrole: 'Laatste controle op aantallen, vrachtdocumenten en kwaliteit vóór vrijgave aan de vlucht.'
+  };
+
+  function buildVariant(idx, manco) {
+    const variants = [
+      {
+        id: 'V1', deadlineMin: 45, vlucht: manco.vlucht || 'AH-407', tijdslot: manco.tijdslot || '14:30',
+        context: 'Tijdens de piekshift valt EPT-02 uit (defecte rem) én vertraagt het ontvangst-manco (' + manco.manco + ' colli ' + manco.artikelCode + ', ' + manco.awb + ') de spoedorder. Verdeel alle 4 taken over 3 collega’s binnen 45 min.',
+        defectId: 'EPT-02', defectReden: 'Kapotte noodstop / rem',
+        staff: [
+          { id: 'daan', naam: 'Daan', ept: true, wms: false, beschikbaarMin: 45, opmerking: 'EPT-certificaat · 45m vrij' },
+          { id: 'nadia', naam: 'Nadia', ept: false, wms: true, beschikbaarMin: 45, opmerking: 'WMS-afwijkingen (geen EPT) · 45m vrij' },
+          { id: 'tessa', naam: 'Tessa', ept: false, wms: true, beschikbaarMin: 30, opmerking: 'Eindcontrole & WMS (geen EPT) · 30m vrij' }
+        ],
+        tasks: [
+          { id: 'pick', svgTitel: 'Spoed ' + (manco.vlucht || 'AH-407'), titel: 'Spoedorder ' + (manco.vlucht || 'AH-407') + ' picken', duur: 25, needsEpt: true, needsWms: false },
+          { id: 'manco', svgTitel: 'Manco ' + manco.manco + '× ' + manco.artikelCode, titel: 'Ontvangst-manco (' + manco.manco + ' colli ' + manco.artikelCode + ') nazoeken & WMS', duur: 20, needsEpt: false, needsWms: true },
+          { id: 'eind', svgTitel: 'Eindcontrole', titel: 'Eindcontrole & verzendklaar zetten', duur: 15, needsEpt: false, needsWms: false },
+          { id: 'dock', svgTitel: 'Dock vrijmaken', titel: 'Emballage afvoeren & loszone vrijmaken', duur: 15, needsEpt: false, needsWms: false }
+        ],
+        endColliExpected: Math.max(4, 13 - manco.manco)
+      },
+      {
+        id: 'V2', deadlineMin: 40, vlucht: manco.vlucht || 'AH-512', tijdslot: '15:15',
+        context: 'Collega Koen meldt zich ziek, EPT-02 heeft een defecte rem en het ontvangst-manco (' + manco.manco + ' colli ' + manco.artikelCode + ') vereist extra WMS-controle. Combineer 4 taken slim binnen 40 min.',
+        defectId: 'EPT-02', defectReden: 'Defecte rem / wielblokkade',
+        staff: [
+          { id: 'daan', naam: 'Daan', ept: true, wms: false, beschikbaarMin: 40, opmerking: 'EPT-certificaat · 40m vrij' },
+          { id: 'nadia', naam: 'Nadia', ept: false, wms: true, beschikbaarMin: 40, opmerking: 'WMS-afwijkingen (geen EPT) · 40m vrij' },
+          { id: 'tessa', naam: 'Tessa', ept: false, wms: true, beschikbaarMin: 25, opmerking: 'Eindcontrole (geen EPT) · 25m vrij' }
+        ],
+        tasks: [
+          { id: 'pick', svgTitel: 'Spoed ' + (manco.vlucht || 'AH-512'), titel: 'Spoedorder ' + (manco.vlucht || 'AH-512') + ' picken', duur: 25, needsEpt: true, needsWms: false },
+          { id: 'manco', svgTitel: 'Manco ' + manco.manco + '× ' + manco.artikelCode, titel: 'Ontvangst-manco (' + manco.manco + ' colli ' + manco.artikelCode + ') nazoeken & WMS', duur: 20, needsEpt: false, needsWms: true },
+          { id: 'eind', svgTitel: 'Eindcontrole', titel: 'Eindcontrole & documentcheck', duur: 15, needsEpt: false, needsWms: false },
+          { id: 'dock', svgTitel: 'Buffer vrij', titel: 'Koelbuffer vrijmaken voor vlucht', duur: 15, needsEpt: false, needsWms: false }
+        ],
+        endColliExpected: Math.max(4, 10 - manco.manco)
+      },
+      {
+        id: 'V3', deadlineMin: 35, vlucht: manco.vlucht || 'AH-628', tijdslot: '16:00',
+        context: 'Krap tijdslot (35 min)! EPT-02 staat stil met losse vorkborging en het ontvangst-manco (' + manco.manco + ' colli ' + manco.artikelCode + ') moet direct mee. Combineer 4 taken binnen 35 min.',
+        defectId: 'EPT-02', defectReden: 'Losse vorkborging',
+        staff: [
+          { id: 'daan', naam: 'Daan', ept: true, wms: false, beschikbaarMin: 35, opmerking: 'EPT-certificaat · 35m vrij' },
+          { id: 'nadia', naam: 'Nadia', ept: false, wms: true, beschikbaarMin: 35, opmerking: 'WMS-afwijkingen (geen EPT) · 35m vrij' },
+          { id: 'tessa', naam: 'Tessa', ept: true, wms: true, beschikbaarMin: 30, opmerking: 'EPT + WMS · 30m vrij' }
+        ],
+        tasks: [
+          { id: 'pick', svgTitel: 'Spoed ' + (manco.vlucht || 'AH-628'), titel: 'Spoedorder ' + (manco.vlucht || 'AH-628') + ' picken', duur: 20, needsEpt: true, needsWms: false },
+          { id: 'manco', svgTitel: 'Manco ' + manco.manco + '× ' + manco.artikelCode, titel: 'Ontvangst-manco (' + manco.manco + ' colli ' + manco.artikelCode + ') nazoeken & WMS', duur: 20, needsEpt: false, needsWms: true },
+          { id: 'eind', svgTitel: 'Eindcontrole', titel: 'Eindcontrole & ULD-vrijgave', duur: 15, needsEpt: false, needsWms: false },
+          { id: 'dock', svgTitel: 'Retouren', titel: 'Emballage & retouren wegzetten', duur: 15, needsEpt: false, needsWms: false }
+        ],
+        endColliExpected: Math.max(4, 16 - manco.manco)
+      }
+    ];
+    return variants[idx % variants.length];
+  }
+
+  function createGame3(root) {
+    let variantIdx = 0;
+    let state = {};
+
+    function initState() {
+      const manco = AH.getMancoState();
+      const v = buildVariant(variantIdx, manco);
+      state = {
+        manco, v,
+        eptLockedOut: false,
+        chosenEpt: 'EPT-02',
+        selectedStaff: null,
+        assignments: { pick: null, manco: null, eind: null, dock: null },
+        planConfirmed: false,
+        briefChecked: {},
+        commDone: false,
+        endCheckDone: false,
+        errors: 0,
+        stepErrors: { lock: 0, plan: 0, comm: 0, end: 0 },
+        lastBanner: {
+          type: 'neutral',
+          title: 'Stap 1 · Defecte EPT-02 veiligstellen',
+          msg: 'Hang eerst het rode lock-out label op EPT-02 en koppel EPT-01. Verdeel daarna alle 4 taken slim over 3 collega’s.'
+        },
+        /* 5 gelijkwaardig lange briefing-uitspraken: kies precies de 3 juiste! */
+        briefItems: AH.shuffle([
+          { id: 'b1', text: 'Meld de lock-out van EPT-02 en wijs EPT-01 aan voor de spoedorder.', needed: true },
+          { id: 'b2', text: 'Deel de nieuwe taakverdeling en vluchtprioriteit direct met de ploeg.', needed: true },
+          { id: 'b3', text: 'Leg de planningswijziging en manco-afhandeling vast in het IT-systeem.', needed: true },
+          { id: 'b4', text: 'Laat EPT-02 stapvoets inzetten voor lichte pallets tot na de vlucht.', needed: false, isSafety: true },
+          { id: 'b5', text: 'Wacht met het melden van het ontvangst-manco tot na de ploegwissel.', needed: false }
+        ], 303 + variantIdx * 29)
+      };
+    }
+
+    function computeStaffLoad(staffId) {
+      return state.v.tasks.reduce((acc, t) => acc + (state.assignments[t.id] === staffId ? t.duur : 0), 0);
+    }
+
+    function renderEptIllustration(x, y, label, isDefect, lockedOut, active) {
+      const badgeBg = isDefect ? (lockedOut ? '#D97706' : '#B91C1C') : '#15803D';
+      const badgeTxt = isDefect ? (lockedOut ? '🔒 BUITEN GEBRUIK' : '⚠ DEFECT') : (active ? '✓ GEKOPPELD' : 'GEKEURD');
+      return (
+        '<g ' + (isDefect ? 'id="svg-ept-defect" class="svg-hit" tabindex="0" role="button" aria-label="EPT-02 buiten gebruik stellen"' : 'id="svg-ept-ok" class="svg-hit" tabindex="0" role="button" aria-label="EPT-01 selecteren"') + '>' +
+          '<rect x="' + x + '" y="' + y + '" width="336" height="114" rx="9" fill="' + (isDefect ? (lockedOut ? '#FFFBEB' : '#FEF2F2') : (active ? '#ECFDF3' : '#FFFFFF')) + '" stroke="' + badgeBg + '" stroke-width="2.2" filter="url(#g3-sh)"/>' +
+          '<g transform="translate(' + (x + 18) + ',' + (y + 24) + ')">' +
+            '<line x1="28" y1="36" x2="10" y2="8" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<rect x="2" y="2" width="18" height="8" rx="3" fill="' + (isDefect && !lockedOut ? '#B91C1C' : '#334155') + '"/>' +
+            '<rect x="20" y="28" width="44" height="36" rx="5" fill="url(#g3-ept)" stroke="#92400E" stroke-width="1.5"/>' +
+            '<rect x="26" y="34" width="32" height="10" rx="2" fill="#1E293B"/>' +
+            '<text x="42" y="42" text-anchor="middle" font-size="7.5" font-weight="800" fill="#FACC15">' + AH.esc(label) + '</text>' +
+            '<rect x="64" y="54" width="66" height="8" rx="2" fill="url(#g3-steel)" stroke="#334155"/>' +
+            '<circle cx="34" cy="68" r="8" fill="#1E293B"/><circle cx="34" cy="68" r="3" fill="#94A3B8"/>' +
+            '<circle cx="118" cy="65" r="5" fill="#1E293B"/>' +
+            (isDefect && lockedOut ? '<g><line x1="12" y1="10" x2="12" y2="24" stroke="#B91C1C" stroke-width="1.5"/><rect x="2" y="22" width="42" height="22" rx="3" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.2"/><text x="23" y="35" text-anchor="middle" font-size="7" font-weight="800" fill="#FFFFFF">LOCK-OUT</text></g>' : '') +
+          '</g>' +
+          '<rect x="' + (x + 162) + '" y="' + (y + 14) + '" width="158" height="22" rx="11" fill="' + badgeBg + '"/>' +
+          '<text x="' + (x + 241) + '" y="' + (y + 29) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">' + badgeTxt + '</text>' +
+          '<text x="' + (x + 164) + '" y="' + (y + 56) + '" font-size="11.5" font-weight="800" fill="#1E293B">' + AH.esc(label) + (isDefect ? ' · Defect gemeld' : ' · Direct inzetbaar') + '</text>' +
+          '<text x="' + (x + 164) + '" y="' + (y + 74) + '" font-size="9.5" fill="#475569">' + (isDefect ? AH.esc(state.v.defectReden) : 'Rem & noodstop gecontroleerd') + '</text>' +
+          '<text x="' + (x + 164) + '" y="' + (y + 96) + '" font-size="9.5" font-weight="700" fill="' + badgeBg + '">' +
+            (isDefect ? (lockedOut ? '✓ TD-storingsbon verstuurd' : 'Klik om lock-out label te hangen') : (active ? '✓ Ingepland op spoedorder' : 'Klik om EPT-01 te koppelen')) +
+          '</text>' +
+          (isDefect && !lockedOut ? '<g><circle cx="' + (x + 132) + '" cy="' + (y + 28) + '" r="17" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2" class="anim-pulse"/><text x="' + (x + 132) + '" y="' + (y + 33) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#B91C1C">!</text></g>' : '') +
+        '</g>'
+      );
+    }
+
+    function renderPlanSvg() {
+      const v = state.v;
+      const maxScale = Math.max(v.deadlineMin + 15, 55);
+      const trackW = 486;
+      const cutoffX = 160 + Math.round((v.deadlineMin / maxScale) * trackW);
+
+      const rows = v.staff.map((s, idx) => {
+        const y = 180 + idx * 38;
+        const myTasks = v.tasks.filter((t) => state.assignments[t.id] === s.id);
+        const load = computeStaffLoad(s.id);
+        const over = load > s.beschikbaarMin;
+        const capX = 160 + Math.round((s.beschikbaarMin / maxScale) * trackW);
+        let curX = 160;
+        const bars = myTasks.map((t) => {
+          const w = Math.round((t.duur / maxScale) * trackW);
+          const col = over ? '#DC2626' : (t.id === 'pick' ? '#0284C7' : (t.id === 'manco' ? '#D97706' : (t.id === 'eind' ? '#15803D' : '#6366F1')));
+          const drawW = Math.max(40, w - 2);
+          const b = '<rect x="' + curX + '" y="' + (y + 3) + '" width="' + drawW + '" height="24" rx="4" fill="' + col + '"/>' +
+                    '<text x="' + (curX + drawW / 2) + '" y="' + (y + 18) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="#FFFFFF">' + AH.esc(t.svgTitel) + ' (' + t.duur + 'm)</text>';
+          curX += w;
+          return b;
+        }).join('');
+        const capTxt = s.ept && s.wms ? 'EPT·WMS' : (s.ept ? 'EPT' : (s.wms ? 'WMS' : '—'));
+        return (
+          '<g>' +
+            '<text x="26" y="' + (y + 18) + '" font-size="10.5" font-weight="800" fill="#F8FAFC">' + AH.esc(s.naam) + '</text>' +
+            '<text x="92" y="' + (y + 18) + '" font-size="8.5" font-weight="700" fill="' + (s.ept ? '#86EFAC' : '#94A3B8') + '">' + capTxt + '</text>' +
+            '<rect x="160" y="' + (y + 3) + '" width="' + trackW + '" height="24" rx="4" fill="#1E293B" stroke="#334155"/>' +
+            (s.beschikbaarMin < v.deadlineMin ? '<line x1="' + capX + '" y1="' + (y + 1) + '" x2="' + capX + '" y2="' + (y + 29) + '" stroke="#FACC15" stroke-width="2" stroke-dasharray="3 2"/>' : '') +
+            bars +
+            '<text x="710" y="' + (y + 18) + '" text-anchor="end" font-size="9.5" font-weight="800" fill="' + (over ? '#FCA5A5' : '#A7F3D0') + '">' + load + '/' + s.beschikbaarMin + 'm</text>' +
+          '</g>'
+        );
+      }).join('');
+
+      return (
+        '<svg viewBox="0 0 740 326" role="img" aria-label="Teamleider coördinatietafel met EPT-status en live 4-taken bezettingstijdlijn">' +
+          AH.svgDefs('g3') +
+          '<rect width="740" height="326" fill="#E8EEF4"/>' +
+          '<rect width="740" height="136" fill="url(#g3-grid)"/>' +
+          renderEptIllustration(18, 12, 'EPT-01', false, false, state.chosenEpt === 'EPT-01') +
+          renderEptIllustration(386, 12, 'EPT-02', true, state.eptLockedOut, false) +
+          '<rect x="18" y="138" width="704" height="176" rx="10" fill="url(#g3-night)" stroke="#334155" stroke-width="2" filter="url(#g3-sh)"/>' +
+          '<text x="30" y="160" font-size="10.5" font-weight="800" fill="#F8FAFC">4-TAKEN TIJDLĲN · VLUCHT ' + AH.esc(v.vlucht) + ' · CUTOFF ' + AH.esc(v.tijdslot) + ' (' + v.deadlineMin + ' MIN)</text>' +
+          '<text x="710" y="160" text-anchor="end" font-size="9.5" font-weight="700" fill="#86EFAC">' + (state.endCheckDone ? '✓ VRIJGEGEVEN' : (state.planConfirmed ? '✓ PLANNING VAST' : 'COMBINEER SLIM')) + '</text>' +
+          rows +
+          '<line x1="' + cutoffX + '" y1="168" x2="' + cutoffX + '" y2="302" stroke="#EF4444" stroke-width="2" stroke-dasharray="5 3"/>' +
+          '<text x="' + cutoffX + '" y="309" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FCA5A5">CUTOFF ' + v.deadlineMin + 'm</text>' +
+        '</svg>'
+      );
+    }
+
+    function render() {
+      const v = state.v;
+      const steps = [
+        { key: 'lock', label: 'EPT-02 lock-out & EPT-01', done: state.eptLockedOut },
+        { key: 'plan', label: '4 taken slim combineren', done: state.planConfirmed },
+        { key: 'comm', label: 'Ploegbriefing & IT-log', done: state.commDone },
+        { key: 'end', label: 'Eindcontrole na manco', done: state.endCheckDone }
+      ];
+
+      root.innerHTML =
+        '<div class="help-drawer hidden" id="help-drawer">' +
+          '<strong>Stappenplan & vaktaal (P2-K1-W2, p. 18–19)</strong>' +
+          '<div class="help-grid">' +
+            '<div><h4>Werkvolgorde teamleider</h4><ol>' +
+              '<li>Zet defecte EPT-02 op lock-out en koppel EPT-01.</li>' +
+              '<li>Verdeel alle <strong>4 taken</strong> over 3 collega’s: combineer twee taken bij één collega zonder de gele medewerkerlimiet of rode cutoff te overschrijden (let op EPT en WMS).</li>' +
+              '<li>Kies de 3 juiste kernpunten voor de ploegbriefing en rond de eindcontrole af.</li>' +
+            '</ol></div>' +
+            '<div><h4>Vaktaal</h4><ul>' +
+              Object.keys(GLOSSARY).map((k) => '<li><strong>' + k.toUpperCase() + ':</strong> ' + AH.esc(GLOSSARY[k]) + '</li>').join('') +
+            '</ul></div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="wb-layout">' +
+          '<div class="wb-primary">' +
+            '<div id="g3-feedback" class="action-bar"></div>' +
+
+            '<div class="wb-stage-card">' +
+              '<div class="stage-top">' +
+                '<span class="stage-label"><span class="stage-dot"></span>Werkplek · Coördinatietafel & Planbord (' + AH.esc(v.vlucht) + ' · variant ' + v.id + ')</span>' +
+                '<button type="button" class="btn btn-small btn-secondary" data-expand-wb aria-pressed="false">⤢ Vergroten</button>' +
+              '</div>' +
+
+              '<div class="svg-stage">' + renderPlanSvg() + '</div>' +
+
+              '<div class="tool-tray" role="toolbar" aria-label="Materieel en ploegselectie">' +
+                '<span class="tool-tray-label">Materieel:</span>' +
+                '<button type="button" class="btn btn-tool' + (state.eptLockedOut ? ' done-tool' : '') + '" id="btn-lockout-ept">' + (state.eptLockedOut ? '✓ EPT-02 lock-out' : '🔒 EPT-02 buiten gebruik & storing') + '</button>' +
+                '<select id="sel-ept" class="input-control" style="max-width:210px;min-height:42px;" aria-label="Kies intern transport" ' + (state.planConfirmed ? 'disabled' : '') + '>' +
+                  '<option value="EPT-02"' + (state.chosenEpt === 'EPT-02' ? ' selected' : '') + '>EPT-02 (' + (state.eptLockedOut ? 'Buiten gebruik' : 'Defect') + ')</option>' +
+                  '<option value="EPT-01"' + (state.chosenEpt === 'EPT-01' ? ' selected' : '') + '>EPT-01 (Gekeurd)</option>' +
+                '</select>' +
+              '</div>' +
+
+              (!state.planConfirmed ? (
+                '<div class="sub-panel">' +
+                  '<h3>Stap 2 · 4 taken verdelen over 3 collega’s (combineer slim binnen tijdslimiet)</h3>' +
+                  '<div class="field-row">' +
+                    v.staff.map((s) =>
+                      '<button type="button" class="drag-chip' + (state.selectedStaff === s.id ? ' picked' : '') + '" draggable="true" data-staff="' + s.id + '">' +
+                        AH.esc(s.naam) + ' <small>(' + computeStaffLoad(s.id) + '/' + s.beschikbaarMin + 'm)</small> ' +
+                        '<span class="tag ' + (s.ept ? 'tag-ok' : 'tag-neutral') + '">' + (s.ept ? 'EPT' : 'Geen EPT') + '</span>' +
+                      '</button>'
+                    ).join('') +
+                  '</div>' +
+                  '<div style="font-size:0.8rem;color:var(--roc-muted);margin-bottom:8px;">' + v.staff.map((s) => '<strong>' + AH.esc(s.naam) + ':</strong> ' + AH.esc(s.opmerking)).join(' · ') + '</div>' +
+                  '<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">' +
+                    v.tasks.map((t) => {
+                      const who = v.staff.find((s) => s.id === state.assignments[t.id]);
+                      return '<div class="drop-slot' + (who ? ' filled' : '') + '" data-task-slot="' + t.id + '" tabindex="0" role="button">' +
+                        '<div><strong>' + AH.esc(t.titel) + '</strong> <small>(' + t.duur + 'm' + (t.needsEpt ? ' · EPT' : '') + (t.needsWms ? ' · WMS' : '') + ')</small></div>' +
+                        '<div>' + (who ? '<span class="tag tag-ok">' + AH.esc(who.naam) + '</span> <button type="button" class="btn btn-small btn-secondary" data-unassign="' + t.id + '">Wis</button>' : '<span style="color:var(--roc-muted);font-size:0.82rem;">Sleep/klik collega</span>') + '</div>' +
+                      '</div>';
+                    }).join('') +
+                  '</div>' +
+                  '<button type="button" class="btn btn-primary" id="btn-confirm-plan">Werkverdeling bevestigen & in IT-systeem zetten</button>' +
+                '</div>'
+              ) : '') +
+
+              /* Stap 3: Interactief ploegbriefing-bord (kies de 3 juiste punten uit 5 even lange zinnen) */
+              (state.planConfirmed && !state.commDone ? (
+                '<div class="sub-panel">' +
+                  '<h3>Stap 3 · Ploegbriefing samenstellen (vink precies de 3 juiste punten aan)</h3>' +
+                  '<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">' +
+                    state.briefItems.map((it) =>
+                      '<label style="display:flex;align-items:flex-start;gap:8px;padding:7px 9px;border:1px solid var(--roc-border);border-radius:8px;background:#FFFFFF;cursor:pointer;font-size:0.88rem;">' +
+                        '<input type="checkbox" data-brief="' + it.id + '" ' + (state.briefChecked[it.id] ? 'checked' : '') + ' style="width:19px;height:19px;flex-shrink:0;margin-top:1px;">' +
+                        '<span>' + AH.esc(it.text) + '</span>' +
+                      '</label>'
+                    ).join('') +
+                  '</div>' +
+                  '<button type="button" class="btn btn-primary" id="btn-confirm-brief">Ploeg briefen & in IT-systeem loggen</button>' +
+                '</div>'
+              ) : '') +
+
+              (state.commDone && !state.endCheckDone ? (
+                '<div class="sub-panel">' +
+                  '<h3>Stap 4 · Eindcontrole laadblad vlucht ' + AH.esc(v.vlucht) + '</h3>' +
+                  '<p style="margin:0 0 8px;font-size:0.88rem;">Oorspronkelijke order had <strong>' + (v.endColliExpected + state.manco.manco) + ' colli</strong>. Na het ontvangst-manco van <strong>' + state.manco.manco + ' colli</strong> worden de beschikbare colli vrijgegeven.</p>' +
+                  '<div class="field-row">' +
+                    '<div class="field-group" style="max-width:260px;"><label for="inp-end-colli">Vrij te geven colli na manco-correctie</label><input id="inp-end-colli" class="input-control" type="number" min="0" max="40" placeholder="Oorspronkelijk − manco"></div>' +
+                    '<button type="button" class="btn btn-primary" id="btn-endcheck">Eindcontrole vrijgeven</button>' +
+                  '</div>' +
+                '</div>'
+              ) : '') +
+
+              (state.endCheckDone ? (
+                '<section class="result-card" id="g3-complete">' +
+                  '<h3 style="margin:0 0 6px;color:var(--tech-ok-tx);">✓ Oefening 3 voltooid — Ploeg veilig en slim herverdeeld</h3>' +
+                  '<p style="margin:0 0 10px;">EPT-02 op lock-out, alle 4 taken slim gecombineerd binnen ' + v.deadlineMin + ' minuten, ploeg correct gebriefd en eindcontrole (' + v.endColliExpected + ' colli) vrijgegeven (fouten: ' + state.errors + ').</p>' +
+                  '<button type="button" class="btn btn-primary" id="btn-g3-next">Opnieuw met nieuwe variant</button>' +
+                '</section>'
+              ) : '') +
+            '</div>' +
+          '</div>' +
+
+          '<aside class="wb-sidebar">' +
+            '<div class="side-card" id="g3-opdracht-card">' +
+              '<div class="side-kicker"><span>Opdracht</span><span>Richttijd 5–10 min</span></div>' +
+              '<p>' + AH.esc(v.context) + ' Zet de defecte <button type="button" class="term-btn" data-term="ept">EPT</button> direct op <button type="button" class="term-btn" data-term="lockout">lock-out</button>, combineer taken binnen de tijdslimieten en rond de <button type="button" class="term-btn" data-term="eindcontrole">eindcontrole</button> af.</p>' +
+              '<div class="term-pop" hidden></div>' +
+              '<p style="font-size:0.78rem;color:var(--roc-muted);margin-top:6px;">25775 · Logistiek teamleider (niv. 3) · P2-K1-W2 (p. 18–19)</p>' +
+            '</div>' +
+            '<div class="chain-note"><strong>🔗 Keten uit ontvangst & pickvloer:</strong> Manco van <strong>' + state.manco.manco + ' colli ' + AH.esc(state.manco.artikelCode) + '</strong> (' + AH.esc(state.manco.awb) + ')' + (state.manco.pickGemeld ? ' is ook door de orderpicker gemeld.' : ' werkt door op de picklijst.') + '</div>' +
+            '<div class="side-card">' + AH.renderChecklistHtml(steps, state.stepErrors) + '</div>' +
+            '<div class="safety-note"><strong>⚠ Veiligheid:</strong> Defect materieel nooit inzetten (ook niet stapvoets). Alleen medewerkers met EPT-certificaat bedienen een EPT.</div>' +
+          '</aside>' +
+        '</div>';
+
+      AH.renderActionBar(root.querySelector('#g3-feedback'), state.lastBanner.type, state.lastBanner.title, state.lastBanner.msg, state.lastBanner.hint);
+      AH.bindGlossaryTerms(root.querySelector('#g3-opdracht-card'), GLOSSARY);
+      AH.bindExpandButton(root);
+      bindEvents();
+    }
+
+    function assignStaff(taskId, staffId) {
+      if (state.planConfirmed) return;
+      const t = state.v.tasks.find((x) => x.id === taskId);
+      const s = state.v.staff.find((x) => x.id === staffId);
+      if (!t || !s) return;
+      if (t.needsEpt && !s.ept) {
+        state.errors++; state.stepErrors.plan++;
+        state.lastBanner = { type: 'danger', title: 'VEILIGHEIDSSTOP — Geen EPT-certificaat', msg: s.naam + ' heeft geen geldig EPT-certificaat! Onbevoegde inzet op intern transport is verboden.', hint: 'Kies voor de EPT-taak een medewerker met het groene EPT-label.' };
+        render(); return;
+      }
+      state.assignments[taskId] = staffId; state.selectedStaff = null;
+      state.lastBanner = { type: 'neutral', title: s.naam + ' toegewezen aan ' + t.svgTitel, msg: 'Bekijk de Gantt-balk: blijft ' + s.naam + ' binnen de limiet van ' + s.beschikbaarMin + ' min?' };
+      render();
+    }
+
+    function bindEvents() {
+      const v = state.v;
+      const bindAct = (sel, fn) => {
+        const el = root.querySelector(sel);
+        if (!el) return;
+        el.addEventListener('click', fn);
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+      };
+
+      const doLock = () => {
+        if (state.eptLockedOut) return;
+        state.eptLockedOut = true; state.chosenEpt = 'EPT-01';
+        state.lastBanner = { type: 'ok', title: 'EPT-02 op lock-out & EPT-01 gekoppeld', msg: 'Verdeel nu alle 4 taken over je 3 collega’s binnen hun beschikbare tijd.' };
+        render();
+      };
+      bindAct('#btn-lockout-ept', doLock);
+      bindAct('#svg-ept-defect', doLock);
+      bindAct('#svg-ept-ok', () => { if (!state.planConfirmed) { state.chosenEpt = 'EPT-01'; render(); } });
+
+      const selEpt = root.querySelector('#sel-ept');
+      if (selEpt) selEpt.addEventListener('change', () => {
+        if (selEpt.value === 'EPT-02') {
+          state.errors++; state.stepErrors.lock++; state.chosenEpt = 'EPT-02';
+          state.lastBanner = { type: 'danger', title: 'VEILIGHEIDSSTOP — Defecte EPT-02 geselecteerd', msg: 'EPT-02 heeft een defect (' + v.defectReden + ') en mag niet rijden!', hint: 'Klik op "EPT-02 buiten gebruik & storing".' };
+          render(); return;
+        }
+        state.chosenEpt = 'EPT-01'; render();
+      });
+
+      root.querySelectorAll('[data-staff]').forEach((b) => {
+        b.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', b.dataset.staff));
+        b.addEventListener('click', () => { state.selectedStaff = b.dataset.staff; render(); });
+      });
+      root.querySelectorAll('[data-unassign]').forEach((b) => {
+        b.addEventListener('click', (e) => { e.stopPropagation(); state.assignments[b.dataset.unassign] = null; render(); });
+      });
+      root.querySelectorAll('[data-task-slot]').forEach((s) => {
+        const tid = s.dataset.taskSlot;
+        s.addEventListener('dragover', (e) => { e.preventDefault(); s.classList.add('drag-over'); });
+        s.addEventListener('dragleave', () => s.classList.remove('drag-over'));
+        s.addEventListener('drop', (e) => { e.preventDefault(); s.classList.remove('drag-over'); const sid = e.dataTransfer.getData('text/plain'); if (sid) assignStaff(tid, sid); });
+        s.addEventListener('click', () => { if (state.selectedStaff) assignStaff(tid, state.selectedStaff); });
+        s.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && state.selectedStaff) { e.preventDefault(); assignStaff(tid, state.selectedStaff); } });
+      });
+
+      const btnPlan = root.querySelector('#btn-confirm-plan');
+      if (btnPlan) btnPlan.addEventListener('click', () => {
+        if (!state.eptLockedOut || state.chosenEpt !== 'EPT-01') {
+          state.errors++; state.stepErrors.lock++;
+          state.lastBanner = { type: 'danger', title: 'VEILIGHEIDSSTOP — EPT-02 nog niet geblokkeerd', msg: 'Zet eerst EPT-02 op lock-out en koppel EPT-01.' };
+          render(); return;
+        }
+        if (v.tasks.some((t) => !state.assignments[t.id])) {
+          state.errors++; state.stepErrors.plan++;
+          state.lastBanner = { type: 'warn', title: 'Niet alle 4 taken zijn verdeeld', msg: 'Gevolg: een openstaande taak vertraagt de vlucht of laat de loszone geblokkeerd.', hint: 'Wijs alle 4 taken toe; één collega combineert 2 taken.' };
+          render(); return;
+        }
+        const mw = v.staff.find((s) => s.id === state.assignments.manco);
+        if (mw && !mw.wms) {
+          state.errors++; state.stepErrors.plan++;
+          state.lastBanner = { type: 'warn', title: 'Geen WMS-rechten op manco-taak', msg: 'Gevolg: ' + mw.naam + ' kan de WMS-afwijking niet corrigeren.', hint: 'Wijs de manco-taak toe aan een collega met WMS-ervaring.' };
+          render(); return;
+        }
+        const ov = v.staff.find((s) => computeStaffLoad(s.id) > s.beschikbaarMin);
+        if (ov) {
+          state.errors++; state.stepErrors.plan++;
+          state.lastBanner = { type: 'warn', title: 'Vlucht mist het tijdslot!', msg: 'Gevolg: de tijdbalk van ' + ov.naam + ' schiet rood over de limiet (' + computeStaffLoad(ov.id) + '/' + ov.beschikbaarMin + 'm).', hint: 'Combineer twee taken bij een collega met voldoende resterende minuten.' };
+          render(); return;
+        }
+        state.planConfirmed = true;
+        state.lastBanner = { type: 'ok', title: '4-taken verdeling vastgelegd!', msg: 'Stel nu de ploegbriefing samen: vink precies de 3 juiste punten aan.' };
+        render();
+      });
+
+      root.querySelectorAll('[data-brief]').forEach((c) => {
+        c.addEventListener('change', () => { state.briefChecked[c.dataset.brief] = c.checked; });
+      });
+
+      const btnBrief = root.querySelector('#btn-confirm-brief');
+      if (btnBrief) btnBrief.addEventListener('click', () => {
+        const wrong = state.briefItems.filter((x) => !x.needed && state.briefChecked[x.id]);
+        const miss = state.briefItems.filter((x) => x.needed && !state.briefChecked[x.id]);
+        if (wrong.some((x) => x.isSafety)) {
+          state.errors++; state.stepErrors.comm++;
+          state.lastBanner = { type: 'danger', title: 'VEILIGHEIDSSTOP in ploegbriefing!', msg: 'Gevolg: een defecte EPT mag ook niet stapvoets rijden! Laat EPT-02 op lock-out.', hint: 'Vink de onveilige regel uit en selecteer alleen de 3 veilige briefingpunten.' };
+          render(); return;
+        }
+        if (wrong.length > 0 || miss.length > 0) {
+          state.errors++; state.stepErrors.comm++;
+          state.lastBanner = { type: 'warn', title: 'Ploegbriefing onvolledig of onjuist', msg: wrong.length ? 'Gevolg: het uitstellen van de manco-melding blokkeert de vluchtvrijgave.' : 'Gevolg: je mist ' + miss.length + ' essentieel briefingpunt voor je team.', hint: 'Vink precies lock-out, nieuwe taakverdeling + prioriteit en IT-systeem aan.' };
+          render(); return;
+        }
+        state.commDone = true;
+        state.lastBanner = { type: 'ok', title: 'Ploeg gebriefd & IT-systeem bijgewerkt', msg: 'Voer nu de eindcontrole uit op het gecorrigeerde aantal colli.' };
+        render();
+      });
+
+      const btnEnd = root.querySelector('#btn-endcheck');
+      if (btnEnd) btnEnd.addEventListener('click', () => {
+        const val = parseInt(root.querySelector('#inp-end-colli').value, 10);
+        if (val !== v.endColliExpected) {
+          state.errors++; state.stepErrors.end++;
+          state.lastBanner = { type: 'warn', title: 'Eindcontrole klopt niet met manco-correctie', msg: 'Gevolg: het aantal op het laadblad wijkt af van de fysieke lading!', hint: 'Bereken: ' + (v.endColliExpected + state.manco.manco) + ' min ' + state.manco.manco + '.' };
+          render(); return;
+        }
+        state.endCheckDone = true;
+        AH.saveProgress('oefening3', { completed: true, errors: state.errors, variant: v.id });
+        state.lastBanner = { type: 'ok', title: 'Oefening 3 voltooid!', msg: 'Ploeg slim herverdeeld en ' + v.endColliExpected + ' colli vrijgegeven.' };
+        render();
+      });
+
+      bindAct('#btn-g3-next', () => { variantIdx = (variantIdx + 1) % 3; initState(); render(); });
+    }
+
+    initState();
+    render();
+    return { restart() { variantIdx = (variantIdx + 1) % 3; initState(); render(); } };
+  }
+
+  window.AeroHubGames = window.AeroHubGames || {};
+  window.AeroHubGames.game3 = createGame3;
+})();
+</script>
+  <script>
+    (function() {
+      window.AeroHub.applyEmbedMode();
+      const root = document.getElementById('game-root');
+      const instance = window.AeroHubGames["game3"](root);
+      window.AeroHub.bindGlobalHeaderControls({
+        onRestart: function() { instance.restart(); }
+      });
+    })();
+  </script>
+</body>
+</html>
